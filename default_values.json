@@ -1,0 +1,12 @@
+{
+  "genres": [
+    { "name": "Romance" },
+    { "name": "Sci-Fi" },
+    { "name": "Aventure" },
+    { "name": "Histoire Vraie" },
+    { "name": "Policier" },
+    { "name": "Horreur" },
+    { "name": "Fantasy" },
+    { "name": "Adulte" }
+  ]
+}

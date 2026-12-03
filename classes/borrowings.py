@@ -9,4 +9,5 @@ borrowings: Table = Table(
     Column("book_id", ForeignKey("books.id"), primary_key=True),
     Column("client_id", ForeignKey("clients.id"), primary_key=True),
     Column("borrowed_at", Date),
+    Column("return_date", Date),
 )
