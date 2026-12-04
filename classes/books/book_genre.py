@@ -1,3 +1,8 @@
+# Title : Book has genres
+# Author : theolaederach (Théo Läderach),KayrosSteelhand (Louan Baconnier)
+# Last edit :
+# Description : Define which genres a book has.
+
 from sqlalchemy import Column, ForeignKey, Table
 
 from classes.base import Base

@@ -1,3 +1,8 @@
+# Title : Genre
+# Author : theolaederach (Théo Läderach),KayrosSteelhand (Louan Baconnier)
+# Last edit :
+# Description : Class that define book genres.
+
 from typing import TYPE_CHECKING
 
 from sqlalchemy.orm import Mapped, mapped_column, relationship

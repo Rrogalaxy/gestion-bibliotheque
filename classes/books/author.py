@@ -1,3 +1,8 @@
+# Title : Author
+# Author : theolaederach (Théo Läderach),KayrosSteelhand (Louan Baconnier)
+# Last edit :
+# Description : Class for authors
+
 from typing import TYPE_CHECKING
 
 from sqlalchemy import String
@@ -16,4 +21,4 @@ class Author(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(255))
 
-    books: Mapped[list["Book"]] = relationship(back_populates="authors")
+    books: Mapped[list["Book"]] = relationship(back_populates="author")

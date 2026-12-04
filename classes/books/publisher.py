@@ -1,3 +1,8 @@
+# Title : Publisher
+# Author : theolaederach (Théo Läderach),KayrosSteelhand (Louan Baconnier)
+# Last edit :
+# Description : Publisher class.Definewhich publishing house a book is published by.
+
 from typing import TYPE_CHECKING
 
 from sqlalchemy import String
@@ -10,10 +15,10 @@ if TYPE_CHECKING:
     from classes.books.book import Book
 
 
-class Edition(Base):
-    __tablename__ = "editions"
+class Publisher(Base):
+    __tablename__ = "publishers"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(255))
 
-    books: Mapped[list["Book"]] = relationship(back_populates="editions")
+    books: Mapped[list["Book"]] = relationship(back_populates="publisher")

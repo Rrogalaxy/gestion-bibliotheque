@@ -1,10 +1,15 @@
+# Title : Book
+# Author : theolaederach (Théo Läderach),KayrosSteelhand (Louan Baconnier)
+# Last edit :
+# Description : Class to define books.
+
 from typing import TYPE_CHECKING
 
 from sqlalchemy import ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from classes.base import Base
-from classes.books import author, category, edition, genre
+from classes.books import author, category, genre, publisher
 from classes.books.book_genre import book_genre
 from classes.borrowings import borrowings
 
@@ -27,12 +32,12 @@ class Book(Base):
 
     # foreign key: the actual column stored in the table
     author_id: Mapped[int] = mapped_column(ForeignKey("authors.id"))
-    edition_id: Mapped[int] = mapped_column(ForeignKey("editions.id"))
+    publisher_id: Mapped[int] = mapped_column(ForeignKey("publishers.id"))
     category_id: Mapped[int] = mapped_column(ForeignKey("categories.id"))
 
     # Python-side navigation, no column created
     author: Mapped["author.Author"] = relationship(back_populates="books")
-    edition: Mapped["edition.Edition"] = relationship(back_populates="books")
+    publisher: Mapped["publisher.Publisher"] = relationship(back_populates="books")
     category: Mapped["category.Category"] = relationship(back_populates="books")
 
     genres: Mapped[list["genre.Genre"]] = relationship(

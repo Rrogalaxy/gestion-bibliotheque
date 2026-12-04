@@ -1,3 +1,8 @@
+# Title : Librarians
+# Author : theolaederach (Théo Läderach),KayrosSteelhand (Louan Baconnier)
+# Last edit :
+# Description : Librarian class.
+
 from sqlalchemy import String
 from sqlalchemy.orm import Mapped, mapped_column
 
