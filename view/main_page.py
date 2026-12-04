@@ -1,3 +1,8 @@
+# Title : Main page
+# Author : theolaederach (Théo Läderach),KayrosSteelhand (Louan Baconnier), Rro_Galaxy (Raphaël Rothen)
+# Last edit :
+# Description : Frontend
+
 import logging
 from pathlib import Path
 

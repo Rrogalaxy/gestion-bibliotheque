@@ -1,3 +1,8 @@
+# Title : Clients
+# Author : theolaederach (Théo Läderach),KayrosSteelhand (Louan Baconnier)
+# Last edit :
+# Description : Client class
+
 from typing import TYPE_CHECKING
 
 from sqlalchemy.orm import Mapped, mapped_column, relationship
