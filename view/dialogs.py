@@ -1,9 +1,10 @@
 """Pop-ups de la maquette (mot de passe, nouvel emprunt, retour d'un livre, etc.)."""
 
 import customtkinter as ctk
-import theme
-from data import OUT_OF_SERVICE_MAX, TODAY, condition_info, fmt, parse_date
-from theme import (
+
+from view import theme
+from view.data import OUT_OF_SERVICE_MAX, TODAY, condition_info, fmt, parse_date
+from view.theme import (
     ALT,
     BG,
     BORDER,
@@ -16,7 +17,7 @@ from theme import (
     TEXT2,
     WHITE,
 )
-from ui import Field, avatar, button, cover, label, tag, trunc
+from view.ui import Field, avatar, button, cover, label, tag, trunc
 
 
 # ══ Base ══════════════════════════════════════════════════════════════════════
@@ -27,7 +28,7 @@ class Modal(ctk.CTkToplevel):
         super().__init__(app)
         self.app = app
         self.store = app.store
-        self._w = width
+        self._width = width
         self.withdraw()
         self.title(title)
         self.configure(fg_color=SURFACE)
@@ -76,9 +77,9 @@ class Modal(ctk.CTkToplevel):
     def show(self):
         self.update_idletasks()
         h = self.winfo_reqheight()
-        x = self.app.winfo_rootx() + (self.app.winfo_width() - self._w) // 2
+        x = self.app.winfo_rootx() + (self.app.winfo_width() - self._width) // 2
         y = self.app.winfo_rooty() + (self.app.winfo_height() - h) // 2
-        self.geometry(f"{self._w}x{h}+{max(x, 0)}+{max(y, 0)}")
+        self.geometry(f"{self._width}x{h}+{max(x, 0)}+{max(y, 0)}")
         self.deiconify()
         self.lift()
         self.after(120, self._grab)
@@ -92,7 +93,7 @@ class Modal(ctk.CTkToplevel):
 
     def fit(self):
         self.update_idletasks()
-        self.geometry(f"{self._w}x{self.winfo_reqheight()}")
+        self.geometry(f"{self._width}x{self.winfo_reqheight()}")
 
     def close(self):
         try:

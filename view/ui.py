@@ -1,8 +1,9 @@
 """Composants réutilisables : équivalents CustomTkinter des composants Figma."""
 
 import customtkinter as ctk
-import theme
-from theme import (
+
+from view import theme
+from view.theme import (
     ALT,
     AMBER,
     AMBER_LIGHT,
@@ -261,7 +262,7 @@ class Table(ctk.CTkFrame):
         self.columns = columns
         header = ctk.CTkFrame(self, fg_color="transparent")
         header.pack(fill="x", padx=1, pady=(1, 0))
-        self._configure(header)
+        self._configure_columns(header)
         for i, (title, _w, _m) in enumerate(columns):
             label(header, title, 12, TEXT2, "bold").grid(
                 row=0, column=i, sticky="w", padx=self._pad(i), pady=12
@@ -271,7 +272,7 @@ class Table(ctk.CTkFrame):
     def _pad(i):
         return (20, 8) if i == 0 else (8, 8)
 
-    def _configure(self, frame):
+    def _configure_columns(self, frame):
         for i, (_t, weight, minsize) in enumerate(self.columns):
             frame.grid_columnconfigure(i, weight=weight, minsize=minsize)
 
@@ -279,7 +280,7 @@ class Table(ctk.CTkFrame):
         ctk.CTkFrame(self, height=1, fg_color=BORDER).pack(fill="x")
         row = ctk.CTkFrame(self, fg_color="transparent")
         row.pack(fill="x", padx=1)
-        self._configure(row)
+        self._configure_columns(row)
         for i, cell in enumerate(cells):
             widget = cell(row) if callable(cell) else label(row, str(cell), 13, TEXT)
             widget.grid(row=0, column=i, sticky="w", padx=self._pad(i), pady=9)

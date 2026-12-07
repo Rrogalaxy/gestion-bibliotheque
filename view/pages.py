@@ -1,11 +1,21 @@
 """Écrans 02 à 09 de la maquette."""
 
 import customtkinter as ctk
-import dialogs
-import theme
-from data import TODAY, condition_info, fmt, fr_long
-from theme import ALT, BG, BORDER, GREEN_DARK, GREEN_LIGHT, SURFACE, TEXT, TEXT2, WHITE
-from ui import (
+
+from view import dialogs, theme
+from view.data import TODAY, condition_info, fmt, fr_long
+from view.theme import (
+    ALT,
+    BG,
+    BORDER,
+    GREEN_DARK,
+    GREEN_LIGHT,
+    SURFACE,
+    TEXT,
+    TEXT2,
+    WHITE,
+)
+from view.ui import (
     Field,
     Table,
     actions_cell,
@@ -650,7 +660,7 @@ class BooksPage(Page):
         row.pack(fill="x", pady=(10, 0))
         text, kind = condition_info(b.condition)
         tag(row, text, kind).pack(side="left")
-        from ui import icon_button
+        from view.ui import icon_button
 
         icon_button(
             row, "🗑" if False else "✕", "dangersoft", lambda b=b: self._delete(b)
@@ -727,7 +737,7 @@ class OrdersPage(Page):
         self.render_orders()
 
     def render_catalogue(self):
-        from data import CATALOGUE
+        from view.data import CATALOGUE
 
         for w in self.grid_host.winfo_children():
             w.destroy()

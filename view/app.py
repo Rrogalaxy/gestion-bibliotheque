@@ -1,10 +1,10 @@
 """Point d'entrée : python app.py"""
 
 import customtkinter as ctk
-import dialogs
-import theme
-from data import TODAY, Store
-from pages import (
+
+from view import dialogs, theme
+from view.data import TODAY, Store
+from view.pages import (
     AdminPage,
     BooksPage,
     HistoryPage,
@@ -14,8 +14,8 @@ from pages import (
     ReaderPage,
     ReadersPage,
 )
-from theme import ALT, BG, BORDER, GREEN_DARK, GREEN_LIGHT, SURFACE, TEXT, TEXT2
-from ui import avatar, button, clickable, label, tag
+from view.theme import ALT, BG, BORDER, GREEN_DARK, GREEN_LIGHT, SURFACE, TEXT, TEXT2
+from view.ui import avatar, button, clickable, label, tag
 
 PAGES = {
     "home": HomePage,
@@ -303,7 +303,3 @@ class TopBar(ctk.CTkFrame):
         label(t, user.title, 11, TEXT2).pack(anchor="w")
         label(self.profile_btn, "⌄", 14, TEXT2).pack(side="left", padx=(10, 12))
         clickable(self.profile_btn, app.toggle_menu)
-
-
-if __name__ == "__main__":
-    App().mainloop()
