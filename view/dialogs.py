@@ -2,6 +2,7 @@
 
 import customtkinter as ctk
 
+from controller.auth import verifyPassword
 from view import theme
 from view.data import OUT_OF_SERVICE_MAX, TODAY, condition_info, fmt, parse_date
 from view.theme import (
@@ -135,7 +136,7 @@ class PasswordDialog(Modal):
         self.after(200, self.field.focus)
 
     def submit(self):
-        if self.store.check_password(self.user, self.field.get()):
+        if verifyPassword(self.field.get(), self.user.id):
             self.close()
             self.on_success()
         else:

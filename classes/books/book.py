@@ -29,6 +29,7 @@ class Book(Base):
     isbn: Mapped[str] = mapped_column(unique=True)
     description: Mapped[str]
     age_limit: Mapped[int]
+    healthpoint: Mapped[int]
 
     # foreign key: the actual column stored in the table
     author_id: Mapped[int] = mapped_column(ForeignKey("authors.id"))

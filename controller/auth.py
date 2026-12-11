@@ -11,34 +11,26 @@ from controller.connection import execute_insert, execute_select
 
 def getAllLibrarians():
     """
-    Get all the id and name of the librarians
-
-    Args :
-        engine (Engine): the instance to connect with
-
-    Return :
-        Unknown
+    Return the id and public profile information of every librarian.
     """
     stmt = select(
-        Librarian.id, Librarian.lastname, Librarian.firstname, Librarian.email
-    )
+        Librarian.id,
+        Librarian.lastname,
+        Librarian.firstname,
+        Librarian.email,
+        Librarian.role,
+    ).order_by(Librarian.id)
     return execute_select(stmt)
 
 
-def verifyPassword(input: str, id: int):
+def verifyPassword(input: str, id: int) -> bool:
     """
-    Verify if the password entered by the user is the same as the one stored inside de DB.
-
-    Args:
-        input (string): the password written by the user.
-        id (int): the index of the current Librarian in the DB.
-
-    Return :
-        (Boolean) ->True if the password is correct, False if the password is incorrect.
+    Check whether the supplied password matches the librarian's stored password.
     """
-    stmt = select(Librarian.password).where(Librarian.id == id)
-    password = execute_select(stmt)
-    return input == password
+    stmt = select(Librarian.id).where(
+        Librarian.id == id, Librarian.password == input
+    )
+    return bool(execute_select(stmt))
 
 
 def createAccount(lastname: str, firstname: str, email: str, password_hashed: str):

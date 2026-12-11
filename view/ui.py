@@ -371,7 +371,12 @@ def clickable(widget, command):
     def walk(w):
         if isinstance(w, ctk.CTkButton):
             return
-        w.bind("<Button-1>", lambda _e: command(), add="+")
+
+        def handle_click(_event):
+            command()
+            return "break"
+
+        w.bind("<Button-1>", handle_click, add="+")
         try:
             w.configure(cursor="hand2")
         except Exception:

@@ -1,9 +1,13 @@
 """Point d'entrée : python app.py"""
 
+from tkinter import PhotoImage
+
 import customtkinter as ctk
 
+from controller.auth import getAllLibrarians
 from view import dialogs, theme
 from view.data import TODAY, Store
+from view.data import Librarian as StoreLibrarian
 from view.pages import (
     AdminPage,
     BooksPage,
@@ -43,6 +47,8 @@ NAV_ITEMS = [
     ("orders", "Commandes"),
 ]
 
+icon = PhotoImage(file="library_icon.png")
+
 
 class App(ctk.CTk):
     def __init__(self):
@@ -53,6 +59,7 @@ class App(ctk.CTk):
         self.geometry("1440x900")
         self.minsize(1200, 760)
         self.configure(fg_color=BG)
+        self.iconphoto(False, icon)
         self.store = Store()
         self.user = None
         self.topbar = None
@@ -214,6 +221,18 @@ class ProfilePage(ctk.CTkFrame):
 
         row = ctk.CTkFrame(center, fg_color="transparent")
         row.pack()
+        app.store.librarians = [
+            StoreLibrarian(
+                user.id,
+                user.firstname,
+                user.lastname,
+                user.email,
+                user.role,
+                "Administrateur" if user.role == "admin" else "Bibliothécaire",
+                "",
+            )
+            for user in getAllLibrarians()
+        ]
         for i, user in enumerate(app.store.librarians):
             self._card(row, user, self.PALETTES[i % 5]).pack(
                 side="left", padx=12, anchor="n"
